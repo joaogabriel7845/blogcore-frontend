@@ -1,6 +1,6 @@
 # BlogCore — Front-end
 
-Interface do BlogCore, uma aplicação de blog/rede social em estilo Instagram, construída em React.
+Interface do BlogCore, uma rede social voltada para educação, em estilo Instagram, onde os usuários compartilham o que estão aprendendo, o que gostariam de aprender ou interesses educacionais em geral. Construída em React.
 
 ## Tecnologias
 
@@ -11,7 +11,7 @@ Interface do BlogCore, uma aplicação de blog/rede social em estilo Instagram, 
 ## Funcionalidades
 
 - Tela de login e cadastro
-- Feed de posts
+- Feed de posts sobre aprendizados, objetivos de estudo e interesses educacionais
 - Página da própria conta, com edição de foto de perfil e bio
 - Visualização de perfil de outros usuários
 
