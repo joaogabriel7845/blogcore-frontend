@@ -1,16 +1,40 @@
-# React + Vite
+# BlogCore — Front-end
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interface do BlogCore, uma aplicação de blog/rede social em estilo Instagram, construída em React.
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- Vite
+- Consumo da API REST do [blogcore-backend](https://github.com/joaogabriel7845/blogcore-backend)
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Tela de login e cadastro
+- Feed de posts
+- Página da própria conta, com edição de foto de perfil e bio
+- Visualização de perfil de outros usuários
 
-## Expanding the Oxlint configuration
+## Como rodar localmente
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Clone o repositório:
+   ```
+   git clone https://github.com/joaogabriel7845/blogcore-frontend.git
+   cd blogcore-frontend
+   ```
+2. Instale as dependências:
+   ```
+   npm install
+   ```
+3. Rode o projeto:
+   ```
+   npm run dev
+   ```
+
+## Deploy
+
+Publicado na Vercel: https://blogcore-frontend.vercel.app
+
+## Projeto em evolução
+
+Este projeto está em desenvolvimento ativo, com novas funcionalidades sendo adicionadas continuamente.
