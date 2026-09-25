@@ -1,11 +1,14 @@
-import { useState } from "react"
+import { useContext, useState } from "react"
 import Form from "../../components/Form"
 import { Link, useNavigate } from "react-router"
 import { login } from "../../services/api"
+import { ThemeContext } from "../../context/ThemeContext"
 
 function Login() {
 
     const navigate = useNavigate()
+
+    const { theme } = useContext(ThemeContext)
 
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
@@ -41,12 +44,12 @@ function Login() {
 
 
     return (
-        <div className="w-full min-h-screen anti flex justify-center p-5 font-[Space_Mono]">
+        <div className={`w-full min-h-screen anti flex justify-center p-5 font-[Space_Mono] ${theme.bg} ${theme.text}`}>
             
             <div className="w-full flex flex-col gap-5 justify-center items-center">
 
                 <div className="flex flex-col gap-2 p-5">
-                    <h1 className="text-3xl font-medium">Bem-vindo de volta</h1>
+                    <h1 className="text-3xl font-semibold">Bem-vindo de volta</h1>
                     <p className="text-center font-light">Compartilhe seus aprendizados !</p>
                 </div>
 

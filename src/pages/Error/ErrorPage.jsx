@@ -7,6 +7,7 @@ import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons"
 function ErrorPage() {
     const location = useLocation()
     const mensagem = location.state?.message
+    const destino = location.state?.destino
 
     const navigate = useNavigate()
 
@@ -28,7 +29,7 @@ function ErrorPage() {
     useEffect(() => {
         
         if(segundos === 0) {
-            navigate('/app')
+            navigate(destino)
         }
 
     }, [segundos])

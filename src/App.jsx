@@ -4,6 +4,7 @@ import AddPost from "./components/ui/buttons/AddPost";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faClose, faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import {
+  buscarPerfil,
   carregarPosts,
   criarPost,
   deletarPosts,
@@ -34,17 +35,8 @@ function App() {
 
   const [tentouEnviar, setTentouEnviar] = useState(false);
 
-  const [userLogged, setUserLogged] = useState([]);
-  // const [userLoggedId, setUserLoggedId] = useState();
-
-  const carregarPostagens = async () => {
-    const postagens = await carregarPosts();
-    setPosts(postagens);
-  };
-
-  useEffect(() => {
-    carregarPostagens();
-  }, []);
+  const [userLogged, setUserLogged] = useState({});
+  const [fotoUrl, setFotoUrl] = useState('')
 
   function cleanStates() {
     setCurrentPost();
@@ -52,15 +44,37 @@ function App() {
     setDescricaoPost("");
   }
 
+  const carregarPostagens = async () => {
+    const postagens = await carregarPosts();
+    setPosts(postagens);
+  };
+
+  const carregarInformacoes = async (id, token) => {
+    
+    const response = await buscarPerfil(id, token)
+
+    if(!response.ok) {
+        const data = await response.json()
+        navigate('/erro', { state: {message: data.message, destino: '/login' } })
+        return
+    }
+    
+    const data = await response.json()      
+    setFotoUrl(data.usuario.foto_url)
+
+  }
+
   const verificarAutenticacao = async () => {
     const token = localStorage.getItem("token");
-
+    
     if (token) {
       const usuarioLogado = jwtDecode(token);
       const response = await validarToken(token);
-
+      
       if (response.ok) {
         setUserLogged(usuarioLogado);
+        console.log(userLogged)
+        await carregarInformacoes(usuarioLogado.id, token)
       } else {
         localStorage.removeItem("token");
         navigate("/login");
@@ -69,22 +83,32 @@ function App() {
       navigate("/login");
     }
   };
-
+  
+  
   useEffect(() => {
     verificarAutenticacao();
   }, []);
+  
+  useEffect(() => {
+    carregarPostagens();
+  }, []);
+  
+  
+  console.log(userLogged)
+
+
 
   return (
     <div className={`w-full min-h-screen flex flex-col relative ${theme.bg}`}>
-      <Header userLogged={userLogged} />
+      <Header userLogged={userLogged} fotoUrl={fotoUrl} />
 
       {modalDelete && (
         <ModalConfirmation
-          confirmar={async () => {
-            const token = localStorage.getItem("token");
-            await deletarPosts(currentPost.id, token);
-            await carregarPostagens ();
-            setModalDelete(false)
+        confirmar={async () => {
+          const token = localStorage.getItem("token");
+          await deletarPosts(currentPost.id, token);
+          await carregarPostagens();
+          setModalDelete(false)
           }}
           cancelar={() => setModalDelete(false)}
         />

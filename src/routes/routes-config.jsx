@@ -2,8 +2,8 @@ import { createBrowserRouter, Navigate } from "react-router";
 import App from "../App";
 import Register from "../pages/Register/Register";
 import Login from "../pages/Login/Login";
-import MyAccount from "../pages/MyAccount/MyAccount";
 import ErrorPage from "../pages/Error/ErrorPage";
+import PerfilUser from "../pages/PerfilUser/PerfilUser";
 
 const rotas = createBrowserRouter(
     [
@@ -24,8 +24,8 @@ const rotas = createBrowserRouter(
             element: <Login />
         },
         {
-            path: "/me/:id",
-            element: <MyAccount />
+            path: "/perfil/:id",
+            element: <PerfilUser />
         },
         {
             path: "/erro",

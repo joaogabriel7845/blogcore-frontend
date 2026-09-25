@@ -2,8 +2,8 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3333';
 
 // Usuario
 
-export async function buscarMeuPerfil(id, token) {
-    const response = await fetch(`${API_URL}/me/${id}`,
+export async function buscarPerfil(id, token) {
+    const response = await fetch(`${API_URL}/perfil/${id}`,
         {
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -15,7 +15,7 @@ export async function buscarMeuPerfil(id, token) {
 }
 
 export async function editarBio(id, bio, token) {
-    const response = await fetch(`${API_URL}/me/${id}`,
+    const response = await fetch(`${API_URL}/perfil/${id}`,
         {
             method: 'PUT',
             headers: {
@@ -36,7 +36,7 @@ export async function editarFoto(id, file, token) {
     const form = new FormData()
     form.append('file', file)
 
-    const response = await fetch(`${API_URL}/me/${id}/foto`,
+    const response = await fetch(`${API_URL}/perfil/${id}/foto`,
         {
             method: 'PUT',
             headers: {

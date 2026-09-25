@@ -5,9 +5,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation, faUser } from "@fortawesome/free-solid-svg-icons";
 import { useContext } from "react";
 import { ThemeContext } from "../../context/ThemeContext";
+import { useNavigate } from "react-router";
 
 function PostsSection({
-  userLoggedId,
+  userLogged,
   posts,
   setTituloPost,
   setDescricaoPost,
@@ -20,8 +21,9 @@ function PostsSection({
 
   const { theme } = useContext(ThemeContext)
 
-  const rtf = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto'} );
+  const navigate = useNavigate()
 
+  const rtf = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto'} );
   
   function formatarData(data) {
     const timestamp = Date.now();
@@ -73,12 +75,12 @@ function PostsSection({
           <h1 className="text-3xl font-medium text-gray-400">Sem postagens</h1>
         </div>
       ) : (
-        <div className="w-full min-h-full grid gap-6 grid-cols-[repeat(auto-fill,minmax(300px,1fr))]">
+        <div className="w-full min-h-full flex flex-col justify-center items-center gap-6">
           {posts.map((p) => (
             
             <div
               key={p.id}
-              className={`relative flex flex-col justify-between rounded-md border ${theme.border}`}
+              className={`w-full max-w-2xl relative flex flex-col justify-between rounded-md border ${theme.border}`}
             >
               {/* {userLoggedId === p.usuario_id && (
                 <div className="flex gap-3 absolute top-2 right-2">
@@ -102,15 +104,21 @@ function PostsSection({
               )} */}
 
               <div className={`flex items-center gap-3 p-3 border-b ${theme.border}`}>
-                <FontAwesomeIcon icon={faUser} className="px-1 py-1.5 rounded-full "/>
-                <p className="font-semibold">{p.nome}</p>
+                <div className={`w-9 h-9 flex justify-center items-center rounded-full overflow-hidden border ${theme.border}`}>
+                    {p.foto_url === '' || p.foto_url === null ?
+                        <FontAwesomeIcon icon={faUser} className={`px-1 py-1.5`}/>
+                        :
+                        <img src={p.foto_url} className="w-full h-full object-cover" alt="" />
+                    }
+                </div>
+                <button onClick={() => navigate(`/perfil/${p.usuario_id}`)} className="font-semibold hover:cursor-pointer hover:underline">{p.nome}</button>
               </div>
 
-              <div className="flex items-center flex-1 p-5 border-b border-black/30">
+              <div className={`flex items-center flex-1 p-5 border-b ${theme.border} `}>
                 <h1 className="text-2xl">{p.titulo}</h1>
               </div>
 
-              <div className="flex items-center flex-1 p-5 border-b border-black/30">
+              <div className={`flex items-center flex-1 p-5 border-b ${theme.border} `}>
                 <p>Descrição: {p.descricao}</p>
               </div>
 
