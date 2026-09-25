@@ -8,7 +8,7 @@ function Register() {
 
     const navigate = useNavigate()
 
-    const { theme } = useContext(ThemeContext)
+    const { theme, isDark } = useContext(ThemeContext)
     
     const [nome, setNome] = useState('')
     const [email, setEmail] = useState('')
@@ -63,7 +63,7 @@ function Register() {
                     <p className="text-center font-light">Aprenda junto com outras pessoas</p>
                 </div>
 
-                <Form mode={"register"} verSenha={verSenha} setVerSenha={setVerSenha} carregando={carregando} error={error} setError={setError} formularioValido={formularioValido} handleSubmit={handleSubmit} email={email} nome={nome} senha={senha} confirmarSenha={confirmarSenha} setSenha={setSenha} setNome={setNome} setEmail={setEmail} setConfirmarSenha={setConfirmarSenha}/>
+                <Form mode={"register"} isDark={isDark} verSenha={verSenha} setVerSenha={setVerSenha} carregando={carregando} error={error} setError={setError} formularioValido={formularioValido} handleSubmit={handleSubmit} email={email} nome={nome} senha={senha} confirmarSenha={confirmarSenha} setSenha={setSenha} setNome={setNome} setEmail={setEmail} setConfirmarSenha={setConfirmarSenha}/>
 
                 <span className="font-light text-gray-600">Já possuí uma conta ? <Link className="text-blue-400 hover:underline" to={"/login"}>Login</Link> </span>
             </div>

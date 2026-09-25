@@ -8,7 +8,7 @@ function Login() {
 
     const navigate = useNavigate()
 
-    const { theme } = useContext(ThemeContext)
+    const { theme, isDark } = useContext(ThemeContext)
 
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
@@ -53,7 +53,7 @@ function Login() {
                     <p className="text-center font-light">Compartilhe seus aprendizados !</p>
                 </div>
 
-                <Form mode={"login"} verSenha={verSenha} setVerSenha={setVerSenha} carregando={carregando} error={error} setError={setError} handleSubmit={handleSubmit} email={email} senha={senha} setSenha={setSenha} setEmail={setEmail}/>
+                <Form mode={"login"} isDark={isDark} verSenha={verSenha} setVerSenha={setVerSenha} carregando={carregando} error={error} setError={setError} handleSubmit={handleSubmit} email={email} senha={senha} setSenha={setSenha} setEmail={setEmail}/>
 
                 <span className="font-light text-gray-600">Ainda não é cadastrado? <Link className="text-blue-400 hover:underline" to={"/register"}>Cadastrar</Link> </span>
             </div>

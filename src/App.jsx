@@ -16,13 +16,14 @@ import { Header } from "./components/layout/Header";
 import { jwtDecode } from "jwt-decode";
 import ModalConfirmation from "./components/ui/ModalConfirmation";
 import { ThemeContext } from "./context/ThemeContext";
+import { OrbitProgress } from "react-loading-indicators";
 
 function App() {
   const [posts, setPosts] = useState([]);
   const [modal, setModal] = useState(false);
   const [modalDelete, setModalDelete] = useState(false);
 
-  const { theme, setIsDark } = useContext(ThemeContext)
+  const { theme, isDark } = useContext(ThemeContext)
 
   const navigate = useNavigate();
 
@@ -37,6 +38,8 @@ function App() {
 
   const [userLogged, setUserLogged] = useState({});
   const [fotoUrl, setFotoUrl] = useState('')
+
+  const [carregando, setCarregando] = useState(true)
 
   function cleanStates() {
     setCurrentPost();
@@ -73,15 +76,19 @@ function App() {
       
       if (response.ok) {
         setUserLogged(usuarioLogado);
-        console.log(userLogged)
         await carregarInformacoes(usuarioLogado.id, token)
+        setCarregando(false)
       } else {
+        setCarregando(false)
         localStorage.removeItem("token");
         navigate("/login");
       }
     } else {
+      setCarregando(false)
       navigate("/login");
     }
+
+
   };
   
   
@@ -93,12 +100,18 @@ function App() {
     carregarPostagens();
   }, []);
   
-  
-  console.log(userLogged)
 
 
+  return carregando ? (
+    <div className={`w-full min-h-screen flex justify-center items-center relative ${theme.bg} ${theme.text}`}>
 
-  return (
+      <div className="flex flex-col items-center gap-2">
+        <OrbitProgress color={isDark ? "#fff" : "#000"}/>
+        <p className="text-xl font-[monospace]">Carregando...</p>
+      </div>
+      
+    </div>
+  ) : (
     <div className={`w-full min-h-screen flex flex-col relative ${theme.bg}`}>
       <Header userLogged={userLogged} fotoUrl={fotoUrl} />
 
@@ -217,7 +230,9 @@ function App() {
         }}
       />
     </div>
-  );
+  )
+    
+  
 }
 
 export default App;

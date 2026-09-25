@@ -2,7 +2,9 @@ import { OrbitProgress } from "react-loading-indicators"
 import Input from "./ui/inputs/Input"
 import SubmitButton from "./ui/buttons/SubmitButton"
 
-function Form({ mode, carregando, error, setError, nome, setNome, email, setEmail, senha, setSenha, verSenha, setVerSenha, confirmarSenha, setConfirmarSenha, handleSubmit, formularioValido}) {
+function Form({ mode, isDark, carregando, error, setError, nome, setNome, email, setEmail, senha, setSenha, verSenha, setVerSenha, confirmarSenha, setConfirmarSenha, handleSubmit, formularioValido}) {
+
+    console.log(isDark)
 
     if (mode === "register") {
         return (
@@ -33,7 +35,7 @@ function Form({ mode, carregando, error, setError, nome, setNome, email, setEmai
                 }
 
                 {carregando &&
-                    <OrbitProgress color="#000" size="small" text="" textColor="" />
+                    <OrbitProgress color={isDark ? "#fff" : "#000"} size="small" text="" textColor="" />
                 }
 
                 <SubmitButton modo={"register"} disabled={!formularioValido}/>
@@ -58,7 +60,7 @@ function Form({ mode, carregando, error, setError, nome, setNome, email, setEmai
                 }
 
                 {carregando &&
-                    <OrbitProgress color="#000" size="small" text="" textColor="" />
+                    <OrbitProgress color={isDark ? "#fff" : "#000"} size="small" text="" textColor="" />
                 }
 
                 <SubmitButton modo={"login"}/>
