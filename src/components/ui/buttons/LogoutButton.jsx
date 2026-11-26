@@ -1,8 +1,7 @@
-import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useContext } from "react";
 import { useNavigate } from "react-router";
 import { ThemeContext } from "../../../context/ThemeContext";
+import { LogOut } from "lucide-react";
 
 function LogoutButton() {
 
@@ -15,12 +14,10 @@ function LogoutButton() {
         localStorage.removeItem("token");
         navigate("/login");
       }}
-      className="flex gap-2 items-center"
+      className={`flex px-3 py-2.5 gap-2 items-center border-t ${theme.border} text-red-400 hover:cursor-pointer hover:bg-red-400/20`}
       title="Sair"
     >
-      <FontAwesomeIcon
-        icon={faRightFromBracket}
-      />
+      <LogOut size={20}/>
       <p>Sair</p>
       
     </button>

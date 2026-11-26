@@ -1,37 +1,30 @@
 import { OrbitProgress } from "react-loading-indicators"
-import Input from "./ui/inputs/Input"
 import SubmitButton from "./ui/buttons/SubmitButton"
+import AuthInput from "./ui/inputs/AuthInput"
 
-function Form({ mode, isDark, carregando, error, setError, nome, setNome, email, setEmail, senha, setSenha, verSenha, setVerSenha, confirmarSenha, setConfirmarSenha, handleSubmit, formularioValido}) {
-
-    console.log(isDark)
+function Form({ mode, isDark, register, onSubmit, carregando, error, setError, senha, verSenha, confirmarSenha, handleSubmit, formularioValido}) {
 
     if (mode === "register") {
         return (
             <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3 justify-center items-center">
-                <Input onChange={(e) => {
-                        setNome(e.target.value)
-                        setError('')
-                    }} value={nome} mode="normal" name={"Nome"}/>
-                <Input onChange={(e) => {
-                        setEmail(e.target.value)
-                        setError('')
-                    }} value={email} type={"email"} mode="normal" name={"E-mail"}/>
-                <Input onChange={(e) => {
-                        setSenha(e.target.value)
-                        setError('')
-                    }} value={senha} verSenha={verSenha} setVerSenha={setVerSenha} mode="password" name={"Senha"}/>
-                <Input onChange={(e) => {
-                        setConfirmarSenha(e.target.value)
-                        setError('')
-                    }} value={confirmarSenha} verSenha={verSenha} setVerSenha={setVerSenha} mode="password" name={"Confirme a sua senha"} className={confirmarSenha != "" && confirmarSenha != senha ? "focus:ring focus:ring-red-500" : "ring-0"}/>
+                <AuthInput inputProps={register("nome")} mode="normal" name={"Nome"}/>
+                <AuthInput inputProps={register("email", {
+                    required: "Informe seu e-mail.",
+                    pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Informe um e-mail válido.",
+                    },
+                })} type={"email"} mode="normal" name={"E-mail"}/>
+
+                <AuthInput inputProps={register("senha")} verSenha={verSenha} mode="password" name={"Senha"}/>
+                <AuthInput inputProps={register("confirmarSenha")} verSenha={verSenha} mode="password" name={"Confirme a sua senha"} className={confirmarSenha.trim() === "" && confirmarSenha != senha ? "focus:ring focus:ring-red-500" : "ring-0"}/>
 
                 {senha.length > 0 && senha.length < 8 &&
-                    <span className="text-red-500">Sua senha deve ter no mínimo 8 carácteres</span>
+                    <span className="px-3 py-2 bg-red-500/10 text-red-500 border border-red-500/40 rounded-md">Sua senha deve ter no mínimo 8 carácteres</span>
                 }
 
                 {error != '' &&
-                    <span className="text-red-500">{error}</span>
+                    <span className="px-3 py-2 bg-red-500/10 text-red-500 border border-red-500/40 rounded-md">{error}</span>
                 }
 
                 {carregando &&
@@ -44,19 +37,13 @@ function Form({ mode, isDark, carregando, error, setError, nome, setNome, email,
         )
     } else {
         return (
-            <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3 justify-center items-center">
+            <form onSubmit={onSubmit} className="w-full flex flex-col gap-3 justify-center items-center">
 
-                <Input onChange={(e) => {
-                        setEmail(e.target.value)
-                        setError('')
-                    }} value={email} mode="normal" name={"E-mail"}/>
-                <Input onChange={(e) => {
-                        setSenha(e.target.value)
-                        setError('')
-                    }} value={senha} verSenha={verSenha} setVerSenha={setVerSenha} mode="password" name={"Senha"}/>
+                <AuthInput onChange={() => setError('')} inputProps={register("email")} mode="normal" name={"E-mail"}/>
+                <AuthInput onChange={() => setError('')} verSenha={verSenha} inputProps={register("senha")} mode="password" name={"Senha"}/>
 
                 {error != '' &&
-                    <span className="text-red-500">{error}</span>
+                    <span className="px-3 py-2 bg-red-500/10 text-red-500 border border-red-500/40 rounded-md">{error}</span>
                 }
 
                 {carregando &&

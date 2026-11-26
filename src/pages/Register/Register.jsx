@@ -3,29 +3,45 @@ import Form from "../../components/Form"
 import { registrar } from "../../services/api"
 import { Link, useNavigate } from "react-router"
 import { ThemeContext } from "../../context/ThemeContext"
+import { useForm } from "react-hook-form"
 
 function Register() {
 
     const navigate = useNavigate()
 
     const { theme, isDark } = useContext(ThemeContext)
+
+    const {
+        register,
+        handleSubmit: submitForm,
+        watch,
+    } = useForm({
+        defaultValues: {
+            nome: "",
+            email: "",
+            senha: "",
+            confirmarSenha: "",
+        },
+    })
+
+    const nome = watch("nome");
+    const email = watch("email");
+    const senha = watch("senha");
+    const confirmarSenha = watch("confirmarSenha");
     
-    const [nome, setNome] = useState('')
-    const [email, setEmail] = useState('')
-    const [senha, setSenha] = useState('')
+    // const [nome, setNome] = useState('')
+    // const [email, setEmail] = useState('')
+    // const [senha, setSenha] = useState('')
 
     const [error, setError] = useState('')
 
     const [carregando, setCarregando] = useState(false)
 
-    const [confirmarSenha, setConfirmarSenha] = useState('')
-
-    const formularioValido = nome.trim() != "" && email.includes("@") && senha.length >= 8 && senha === confirmarSenha
+    const formularioValido = nome.trim() !== "" && senha.length >= 8 && senha.trim() !== "" && confirmarSenha.trim() !== "" && senha === confirmarSenha
 
     const [verSenha, setVerSenha] = useState(false)
 
-    async function handleSubmit(e) {            
-        e.preventDefault()
+    async function onRegister({nome, email, senha}) {            
 
         if(!formularioValido) {
             return
@@ -54,7 +70,7 @@ function Register() {
     
     
     return (
-        <div className={`w-full min-h-screen flex justify-center p-5 font-[Space_Mono] ${theme.bg} ${theme.text}`}>
+        <div className={`w-full min-h-screen flex justify-center p-5 ${theme.bg} ${theme.text}`}>
 
             <div className="w-full flex flex-col gap-5 justify-center items-center">
 
@@ -63,7 +79,22 @@ function Register() {
                     <p className="text-center font-light">Aprenda junto com outras pessoas</p>
                 </div>
 
-                <Form mode={"register"} isDark={isDark} verSenha={verSenha} setVerSenha={setVerSenha} carregando={carregando} error={error} setError={setError} formularioValido={formularioValido} handleSubmit={handleSubmit} email={email} nome={nome} senha={senha} confirmarSenha={confirmarSenha} setSenha={setSenha} setNome={setNome} setEmail={setEmail} setConfirmarSenha={setConfirmarSenha}/>
+                <Form 
+                    register={register}
+                    mode={"register"} 
+                    isDark={isDark} 
+                    verSenha={verSenha} 
+                    setVerSenha={setVerSenha} 
+                    carregando={carregando} 
+                    error={error} 
+                    setError={setError} 
+                    formularioValido={formularioValido} 
+                    handleSubmit={submitForm(onRegister)} 
+                    email={email} 
+                    nome={nome} 
+                    senha={senha} 
+                    confirmarSenha={confirmarSenha}
+                />
 
                 <span className="font-light text-gray-600">Já possuí uma conta ? <Link className="text-blue-400 hover:underline" to={"/login"}>Login</Link> </span>
             </div>

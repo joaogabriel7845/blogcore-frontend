@@ -1,8 +1,7 @@
 import { useContext, useEffect, useState } from "react"
 import { useLocation, useNavigate } from "react-router"
 import { ThemeContext } from "../../context/ThemeContext"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons"
+import { CircleAlert } from "lucide-react"
 
 function ErrorPage() {
     const location = useLocation()
@@ -36,10 +35,10 @@ function ErrorPage() {
 
 
     return (
-        <div className={`w-full h-screen flex flex-col gap-3 justify-center items-center p-5 ${theme.bg} ${theme.text} font-[Space_Mono]`}>
+        <div className={`w-full h-screen flex flex-col gap-3 justify-center items-center p-5 ${theme.bg} ${theme.text}`}>
 
             <div className={`flex justify-center items-center flex-col gap-2 text-2xl p-15 border ${theme.border} transition-all hover:rounded-2xl animate-pulse`}>
-                <FontAwesomeIcon icon={faCircleExclamation} className="text-4xl text-red-400"/>
+                <CircleAlert size={30} className="text-red-400"/>
                 <h1>{mensagem}</h1>
             </div>
 

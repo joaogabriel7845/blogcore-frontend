@@ -14,8 +14,25 @@ export async function buscarPerfil(id, token) {
    return response
 }
 
+export async function editarNome(id, nome, token) {
+    const response = await fetch(`${API_URL}/perfil/${id}/nome`,
+        {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                nome: nome
+            })
+        }
+    )
+
+    return response
+}
+
 export async function editarBio(id, bio, token) {
-    const response = await fetch(`${API_URL}/perfil/${id}`,
+    const response = await fetch(`${API_URL}/perfil/${id}/bio`,
         {
             method: 'PUT',
             headers: {
@@ -49,13 +66,86 @@ export async function editarFoto(id, file, token) {
     return response
 }
 
+export async function seguirUsuario(idUserFollow, token) {
+    const response = await fetch(`${API_URL}/usuarios/${idUserFollow}/seguir`,
+        {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        }    
+    )
+
+    return response
+}
+
+export async function deixarDeSeguirUsuario(idUserFollow, token) {
+    const response = await fetch(`${API_URL}/usuarios/${idUserFollow}/seguir`,
+        {
+            method: 'DELETE',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        }    
+    )
+
+    return response
+}
+
+export async function criarComentario(postId, token, conteudo) {
+    const response = await fetch(`${API_URL}/posts/${postId}/comentarios`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                conteudo: conteudo
+            })
+        }
+    )
+
+    return response
+}
+
+// /posts/:postId/comentarios/:commentId
+export async function excluirComentario(postId, commentId, token) {
+    const response = await fetch(`${API_URL}/posts/${postId}/comentarios/${commentId}`,
+        {
+            method: 'DELETE',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        }
+    )
+
+    if (!response.ok) {
+        throw new Error("Não foi possível excluir o comentário.")
+    }
+
+    return response
+}
+
+export async function curtirPostagem(postId, token) {
+    const response = await fetch(`${API_URL}/posts/${postId}/curtidas`,
+        {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        }
+    )
+
+    return response
+}
+
 // Login, Registro e Validação
 
 // Login
 
 export async function login(email, senha) {
     
-    console.log("Frontend: dentro de login !")
     const response = await fetch(`${API_URL}/login`,
         {
             method: 'POST',
@@ -108,12 +198,17 @@ export async function validarToken(token) {
 }
 
 
-// // // // // // // // // // // // // // // // // // // // //
 
 // Postagens
 
-export async function carregarPosts() {
-    const response = await fetch(`${API_URL}/posts`)
+export async function carregarPosts(token) {
+    const response = await fetch(`${API_URL}/posts`, 
+        {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        }
+    )
     const posts = await response.json()
     
     return posts
@@ -134,12 +229,16 @@ export async function criarPost(titulo, descricao, token) {
         }
     )
 
+    if (!response.ok) {
+        throw new Error("Não foi possível criar a publicação.");
+    }
+
     const dados = await response.json()
     return dados
 }
 
 export async function editarPost(id, titulo, descricao, token) {
-    await fetch(`${API_URL}/posts/${id}`,
+    const response = await fetch(`${API_URL}/posts/${id}`,
         {
             method: 'PUT',
             headers: {
@@ -152,10 +251,14 @@ export async function editarPost(id, titulo, descricao, token) {
             })
         }
     )
+
+    if (!response.ok) {
+        throw new Error("Não foi possível editar a publicação.");
+    }
 }
 
 export async function deletarPosts(id, token) {
-    await fetch(`${API_URL}/posts/${id}`,
+    const response = await fetch(`${API_URL}/posts/${id}`,
         {
             method: 'DELETE',
             headers: {
@@ -163,4 +266,25 @@ export async function deletarPosts(id, token) {
             }
         }
     )
+
+    if (!response.ok) {
+        throw new Error("Não foi possível excluir a postagem.")
+    }
+
+    return response
+}
+
+export async function buscarComentarios(postId, token) {
+    const response = await fetch(`${API_URL}/posts/${postId}/comentarios`,
+        {
+            method:'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        }
+    )
+
+    const data = await response.json()
+
+    return data.comentarios
 }
