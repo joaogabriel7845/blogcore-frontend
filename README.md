@@ -15,6 +15,10 @@ Interface do BlogCore, uma rede social voltada para educação, em estilo Instag
 - Página da própria conta, com edição de foto de perfil e bio
 - Visualização de perfil de outros usuários
 
+## Documentação
+
+- [Requisitos do sistema](docs/requisitos.md)
+
 ## Como rodar localmente
 
 1. Clone o repositório:
