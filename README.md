@@ -17,7 +17,7 @@ Interface do BlogCore, uma rede social voltada para educação, em estilo Instag
 
 ## Documentação
 
-- [Requisitos do sistema](docs/requisitos.md)
+- [Requisitos do sistema](https://github.com/joaogabriel7845/blogcore-backend/blob/main/docs/requisitos.md)
 
 ## Como rodar localmente
 
